@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <h3>{{ title }}</h3>
+
+    <form method="post" class="emp-form">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Enter employee name" value={{employee.name}} required>
+        </div>
+
+        <div class="form-group">
+            <label>Department</label>
+            <input type="text" name="dept" placeholder="Enter department" value={{employee.department}} required>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Enter email address" value={{employee.email}} required>
+        </div>
+
+        <div class="form-group">
+            <label>Salary</label>
+            <input type="number" name="salary" placeholder="Minimum 5000" min="5000" value={{employee.salary}} required>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-add">Save</button>
+            <a href="{% url 'emp_home' %}" class="btn btn-delete">Cancel</a>
+        </div>
+        <input type="hidden" name="emp_id" value={{employee.id}}>
+    </form>
+</div>
+{% endblock %}

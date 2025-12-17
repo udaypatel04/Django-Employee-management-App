@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="form-container">  
+
+    <h3>{{ title }}</h3>
+    <form class="emp-form">
+        
+        <div class="form-group" style="display: flex; gap:5px;">
+            <label>ID :</label>
+            <label>{{employee.id}}</label>
+        </div>
+
+        <div class="form-group" style="display: flex; gap:5px;">
+            <label>Name :</label>
+            <label>{{employee.name}}</label>
+        </div>
+
+        <div class="form-group" style="display: flex; gap:5px;">
+            <label>Department :</label>
+             <label>{{employee.department}}</label>
+        </div>
+
+        <div class="form-group" style="display: flex; gap:5px;">
+            <label>Email :</label>
+             <label>{{employee.email}}</label>
+        </div>
+
+        <div class="form-group" style="display: flex; gap:5px;">
+            <label>Salary :</label>
+             <label>{{employee.salary}}</label>
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'emp_edit' employee.id %}" class="btn btn-edit">Edit</a>
+            <a href="{% url 'emp_home' %}" class="btn btn-add">Back</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

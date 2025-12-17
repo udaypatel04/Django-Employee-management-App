@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>Employee List</h3>
+
+<a href="{% url 'emp_add' %}" class="btn btn-add">Add New Employee</a>
+
+<input
+    type="search"
+    name="searchQuery"
+    id="searchQuery"
+    placeholder="Search by Name or Department or Email or Salary"
+    class="search-input"
+>
+
+<br><br>
+
+<table>
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Email</th>
+            <th>Salary</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody id="empTableBody">
+    {% for employee in employees %}
+    <tr>
+        <td>{{ employee.id }}</td>
+        <td>{{ employee.name }}</td>
+        <td>{{ employee.department }}</td>
+        <td>{{ employee.email }}</td>
+        <td>{{ employee.salary }}</td>
+        <td>
+            <a href="{% url 'emp_detail' employee.id %}" class="btn btn-edit">View</a>
+            <a href="{% url 'emp_edit' employee.id %}" class="btn btn-edit">Edit</a>
+            <a href="{% url 'emp_delete' employee.id %}" class="btn btn-delete">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No employees found.</td>
+    </tr>
+    {% endfor %}
+
+    </tbody>
+</table>
+
+<script>
+    const csrftoken = document
+    .querySelector('meta[name="csrf-token"]')
+    .getAttribute("content");
+
+    let searchQuery=document.getElementById("searchQuery");
+    let empTableBody=document.getElementById("empTableBody");
+
+    searchQuery.addEventListener("input",function(){
+          const searchValue = searchQuery.value.trim();
+          empTableBody.innerHTML="";
+
+          fetch("employees/search/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": csrftoken
+            },
+            body: JSON.stringify({
+                query:searchValue
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if(data.length===0){
+                empTableBody.innerHTML=`<tr><td colspan='6'>
+                      No employees found.
+                </td></tr>`
+            }
+            else{
+                data.forEach(emp=>{
+                    empTableBody.innerHTML+=`
+                    <tr>
+                        <td>${emp.id}</td>
+                        <td>${emp.name}</td>
+                        <td>${emp.department}</td>
+                        <td>${emp.email}</td>
+                        <td>${emp.salary}</td>
+                        <td>
+                            <a href="/emp_detail/${emp.id}/" class="btn btn-edit">View</a>
+                            <a href="/emp_edit/${emp.id}/" class="btn btn-edit">Edit</a>
+                            <a href="/emp_delete/${emp.id}/" class="btn btn-delete">Delete</a>
+                        </td>    
+                    </tr>
+                    `;
+                });
+            }
+        });
+    });
+
+
+
+</script>
+
+
+{% endblock %}
